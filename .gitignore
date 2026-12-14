@@ -1,0 +1,65 @@
+# Android/Gradle
+**/.gradle/
+**/build/
+**/.cxx/
+**/.externalNativeBuild/
+**/captures/
+local.properties
+keystore.properties
+google-services.json
+*.jks
+*.keystore
+*.apk
+*.aab
+*.hprof
+*.iml
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.cache/
+.turbo/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+*.log
+*.pid
+.pnpm-debug.log*
+.npmrc.local
+.env*
+public/uploads/
+!.env.example
+!**/.env.example
+*.pem
+*.p12
+*.crt
+*.key
+
+# Local tooling and OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.vercel/
+
+# Runtime/generated data
+tmp/
+logs/
+/cache/
+/data/
+*.sqlite
+*.sqlite3
+*.db
+# Generated local automation stack; not part of the OORO application.
+n8n/

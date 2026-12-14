@@ -1,0 +1,960 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf8f1;
+  --foreground: #141815;
+  --black: #090b0a;
+  --white: #ffffff;
+  --brand-yellow: #dfff00;
+  --auto-sun-gold: #ffe66d;
+  --auto-lime-soft: #eef4c6;
+  --auto-canopy-soft: #e4efe9;
+  --muted: #3f4741;
+  --line: #9aa28b;
+  --surface-dark: #080a09;
+  --surface-titanium: #171a18;
+  --card-bg: #ffffff;
+  --accent: var(--brand-yellow);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --admin-bg: #0b0e10;
+  --admin-surface: #14191d;
+  --admin-surface-raised: #1b2227;
+  --admin-border: #30383e;
+  --admin-text: #eff2ef;
+  --admin-muted: #a4adb2;
+  --z-map: 0;
+  --z-map-controls: 10;
+  --z-navbar: 50;
+  --z-dropdown: 100;
+  --z-backdrop: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+}
+
+html.dark {
+  --background: #090b0a;
+  --foreground: #eff2ef;
+  --muted: #a4adb2;
+  --line: #272c29;
+  --card-bg: #141715;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+/* Hide Next.js dev overlay/badge until user scrolls down */
+html:not(.ooro-scrolled) nextjs-portal,
+html:not(.ooro-scrolled) [data-nextjs-toast],
+html:not(.ooro-scrolled) [data-nextjs-dev-tools-button],
+html:not(.ooro-scrolled) [data-nextjs-dialog-overlay] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, visibility 0.2s ease !important;
+}
+
+html.ooro-scrolled nextjs-portal,
+html.ooro-scrolled [data-nextjs-toast],
+html.ooro-scrolled [data-nextjs-dev-tools-button],
+html.ooro-scrolled [data-nextjs-dialog-overlay] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition: opacity 0.2s ease, visibility 0.2s ease !important;
+}
+
+/* ==========================================================================
+   LIGHT MODE: Bright auto-inspired palette, visible borders, no dark buttons
+   Excludes .ooro-admin and .admin-login so admin workspaces stay untouched.
+   ========================================================================== */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login),
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) main,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) section,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) article,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) footer,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .hero-ambient,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-hero,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#090909\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#080a09\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-black,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-950,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-900 {
+  background-color: #faf8f1 !important;
+  color: #141815 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .hero-ambient,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-hero {
+  background-image:
+    radial-gradient(circle at 80% 22%, rgba(223, 255, 0, 0.34), transparent 38%),
+    radial-gradient(circle at 14% 88%, rgba(255, 230, 109, 0.36), transparent 44%),
+    linear-gradient(180deg, #fffdf7 0%, #f5f2e6 100%) !important;
+}
+
+/* Every card, box, panel, and surface in light mode */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#171a18\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#14191d\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#11171a\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-800,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-white,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-50 {
+  background-color: #ffffff !important;
+  color: #141815 !important;
+  border: 1px solid #8f9982 !important;
+  box-shadow: 0 4px 16px rgba(20, 24, 21, 0.05);
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-100,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-200 {
+  background-color: #f1ede0 !important;
+  color: #141815 !important;
+  border: 1px solid #8f9982 !important;
+}
+
+/* Clear borders on all components in light mode */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) [class*="border-"],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .hairline,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) hr {
+  border-color: #8f9982 !important;
+}
+
+/* Headings & labels in light mode */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) h1 {
+  color: #141815 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) h2 {
+  color: #1b221d !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) h3,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) h4 {
+  color: #2b3826 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-eyebrow,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .app-eyebrow,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .eyebrow {
+  color: #4b5c00 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-eyebrow-dot {
+  background: #6c8400 !important;
+  box-shadow: 0 0 10px rgba(108, 132, 0, 0.35) !important;
+}
+
+/* Body & box text readability in light mode */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) p,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) li,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) span,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) label {
+  color: #141815;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-hero > p:not(.public-eyebrow),
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-300,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-400,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-500,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-600 {
+  color: #3f4741 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-white {
+  color: #141815 !important;
+}
+
+/* Light buttons (no dark button backgrounds in light mode) */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) button.bg-black,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) a.bg-black,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-black.text-white,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#dfff00\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) [style*="#dfff00"] {
+  background-color: #dfff00 !important;
+  color: #141815 !important;
+  border: 1px solid #6c8400 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) button.bg-black:hover,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) a.bg-black:hover,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#dfff00\]:hover {
+  background-color: #d2f200 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) button:not(.bg-black):not(.bg-\[\#dfff00\]),
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) a[class*="border"]:not(.bg-black):not(.bg-\[\#dfff00\]) {
+  background-color: #fffdf7 !important;
+  color: #141815 !important;
+  border-color: #8f9982 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) button.bg-black *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) a.bg-black *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#dfff00\] *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) [style*="#dfff00"] * {
+  color: #141815 !important;
+}
+
+/* Inputs & forms in light mode */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) input,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) textarea,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) select {
+  background-color: #ffffff !important;
+  color: #141815 !important;
+  border: 1px solid #8f9982 !important;
+}
+
+/* ==========================================================================
+   DARK MODE: Preserve original dark & brand-yellow aesthetic
+   ========================================================================== */
+html.dark body:not(.ooro-admin):not(.admin-login) .bg-white,
+html.dark body:not(.ooro-admin):not(.admin-login) .bg-\[\#f5f6f1\],
+html.dark body:not(.ooro-admin):not(.admin-login) .bg-\[\#faf8f1\] {
+  background-color: var(--card-bg) !important;
+}
+
+html.dark body:not(.ooro-admin):not(.admin-login) .bg-neutral-50 {
+  background-color: var(--surface-dark) !important;
+}
+
+html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-900,
+html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-800,
+html.dark body:not(.ooro-admin):not(.admin-login) .text-black {
+  color: #eff2ef !important;
+}
+
+html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-600,
+html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-500 {
+  color: #a4adb2 !important;
+}
+
+html.dark body:not(.ooro-admin):not(.admin-login) .border-neutral-200,
+html.dark body:not(.ooro-admin):not(.admin-login) .border-neutral-300 {
+  border-color: #272c29 !important;
+}
+
+.ooro-menu-enter {
+  animation: ooro-menu-in 180ms ease-out both;
+}
+
+@keyframes ooro-menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ooro-menu-enter { animation: none; }
+}
+
+.ooro-site-header {
+  box-shadow: 0 6px 24px rgba(20, 24, 21, 0.06);
+  background-color: rgba(250, 248, 241, 0.92) !important;
+  border-color: #8f9982 !important;
+  color: #141815 !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+html.dark .ooro-site-header {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.24);
+  background-color: rgba(8, 10, 9, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #eff2ef !important;
+}
+
+.public-hero {
+  min-height: clamp(400px, 58svh, 650px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.public-eyebrow {
+  color: #dfff00;
+  font: 600 10px/1.3 ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.public-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dfff00;
+  box-shadow: 0 0 14px rgba(223, 255, 0, 0.62);
+}
+
+.public-site .public-hero h1 {
+  max-width: 1000px;
+  font-size: clamp(2.55rem, 6.7vw, 6.1rem);
+  line-height: 1.01;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+
+.public-site .public-hero > p:not(.public-eyebrow) {
+  max-width: 680px;
+  color: #c6cbc4;
+}
+
+.public-site .public-hero a[href] {
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.public-site .public-hero a[href]:hover {
+  transform: translateY(-2px);
+}
+
+.public-site main {
+  overflow: clip;
+}
+
+.public-site main article,
+.public-site main > section {
+  width: min(calc(100% - 40px), 1180px);
+  margin-inline: auto;
+}
+
+.public-site main article > section {
+  scroll-margin-top: 100px;
+}
+
+.public-site .public-hero {
+  isolation: isolate;
+  min-height: clamp(390px, 52svh, 590px);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.public-site .public-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: max(-4rem, calc((100vw - 1280px) / -2));
+  top: 10%;
+  width: clamp(230px, 34vw, 470px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(223, 255, 0, 0.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(223, 255, 0, 0.025), 0 0 0 58px rgba(223, 255, 0, 0.018), inset 0 0 70px rgba(223, 255, 0, 0.035);
+  pointer-events: none;
+}
+
+html:not(.dark) .public-site .public-hero::after {
+  border-color: #8f9982;
+  box-shadow: 0 0 0 28px rgba(223, 255, 0, 0.14), 0 0 0 58px rgba(255, 230, 109, 0.14), inset 0 0 70px rgba(223, 255, 0, 0.16);
+}
+
+.public-site .public-hero h1 {
+  max-width: 850px;
+  font-size: clamp(2.8rem, 5.4vw, 5rem);
+}
+
+.public-site .public-hero > p:not(.public-eyebrow) {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.8;
+}
+
+.public-site main article {
+  max-width: 930px;
+}
+
+.public-site main article > section {
+  border-radius: 18px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.public-site main article > section:focus-within {
+  border-color: rgba(130, 157, 0, 0.35);
+}
+
+.public-site :where(h2, h3) {
+  text-wrap: balance;
+}
+
+.public-site :where(p, li) {
+  text-wrap: pretty;
+}
+
+.public-site :where(a[href]) {
+  text-underline-offset: 4px;
+}
+
+.public-site.scroll-motion-ready [data-reveal],
+.public-site.scroll-motion-ready main section,
+.calm-site.scroll-motion-ready [data-reveal],
+.calm-site.scroll-motion-ready main section {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.72s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.72s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.public-site.scroll-motion-ready [data-reveal].is-visible,
+.public-site.scroll-motion-ready main section.is-visible,
+.calm-site.scroll-motion-ready [data-reveal].is-visible,
+.calm-site.scroll-motion-ready main section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.public-site.scroll-motion-ready [data-reveal-delay="1"],
+.calm-site.scroll-motion-ready [data-reveal-delay="1"] {
+  transition-delay: 0.12s;
+}
+
+.public-site img[data-parallax],
+.calm-site img[data-parallax] {
+  will-change: transform;
+}
+
+.public-site.scroll-motion-ready img[data-parallax],
+.calm-site.scroll-motion-ready img[data-parallax] {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.04);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: var(--brand-yellow);
+  color: var(--black);
+}
+
+* {
+  scrollbar-color: #687100 #111412;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111412;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #111412;
+  border-radius: 10px;
+  background: #687100;
+}
+
+.container-ooro {
+  width: min(100% - 40px, 1280px);
+  margin-inline: auto;
+}
+
+.section-sm {
+  padding-block: 96px;
+}
+
+.section-md {
+  padding-block: 128px;
+}
+
+.section-lg {
+  padding-block: 160px;
+}
+
+.hero-ambient {
+  background: radial-gradient(circle at 78% 35%, rgba(223, 255, 0, 0.11), transparent 28%), #090909;
+}
+
+.glass {
+  background: rgba(10, 10, 10, 0.58);
+  backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+}
+
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #8f9982;
+  box-shadow: 0 10px 28px rgba(20, 24, 21, 0.07);
+}
+
+.site-grid {
+  background-image: linear-gradient(to right, rgba(143, 153, 130, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(143, 153, 130, 0.16) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+html.dark .site-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+}
+
+.display {
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.landing-display {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-stretch: condensed;
+}
+
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-eyebrow {
+  color: #85857f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+html:not(.dark) .app-eyebrow {
+  color: #4b5c00;
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #829d00;
+  outline-offset: 3px;
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #829d00;
+  outline-offset: 3px;
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline-offset: 3px;
+}
+
+:where(#solutions, #features, #experience, #bengaluru) {
+  scroll-margin-top: 112px;
+}
+
+:where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.ooro-route-sweep {
+  left: -8%;
+  animation: ooro-route-sweep 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  box-shadow: 0 0 18px rgba(223, 255, 0, 0.55);
+}
+
+@keyframes ooro-route-sweep {
+  0%, 12% { left: -8%; opacity: 0; }
+  22% { opacity: 1; }
+  68% { opacity: 0.85; }
+  82%, 100% { left: 108%; opacity: 0; }
+}
+
+@media (prefers-contrast: more) {
+  .text-neutral-400,
+  .text-neutral-500 {
+    color: #747474;
+  }
+}
+
+.map-section {
+  position: relative;
+  isolation: isolate;
+  z-index: var(--z-map);
+  overflow: hidden;
+}
+
+.unlock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  pointer-events: auto;
+}
+
+.unlock-modal {
+  position: fixed;
+  z-index: var(--z-modal);
+  pointer-events: auto;
+}
+
+.z-\[70\] {
+  z-index: var(--z-backdrop) !important;
+  pointer-events: auto;
+}
+
+.z-\[70\] > div {
+  position: relative;
+  z-index: var(--z-modal);
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .container-ooro {
+    width: min(100% - 64px, 1280px);
+  }
+}
+
+@media (max-width: 640px) {
+  .public-hero {
+    min-height: 390px;
+    justify-content: flex-end;
+  }
+
+  .public-site .public-hero {
+    min-height: 400px;
+    padding-bottom: 2.6rem;
+  }
+
+  .public-site .public-hero::after {
+    right: -10rem;
+    top: 1%;
+    width: 270px;
+    opacity: 0.7;
+  }
+
+  .public-site .public-hero h1 {
+    max-width: 17ch;
+    font-size: clamp(2.4rem, 10vw, 3.45rem);
+    line-height: 1.02;
+    letter-spacing: -0.06em;
+  }
+
+  .public-site .public-hero > p:not(.public-eyebrow) {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .public-site .public-hero > div:last-child {
+    align-items: stretch;
+  }
+
+  .public-site .public-hero > div:last-child a:first-child {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .public-site main article,
+  .public-site main > section {
+    width: min(calc(100% - 36px), 1180px);
+  }
+}
+
+@media (max-width: 700px) {
+  .site-grid {
+    background-size: 42px 42px;
+  }
+
+  .display {
+    letter-spacing: -0.04em;
+  }
+
+  .section-sm {
+    padding-block: 72px;
+  }
+
+  .section-md {
+    padding-block: 88px;
+  }
+
+  .section-lg {
+    padding-block: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ooro-route-sweep {
+    display: none;
+  }
+
+  .public-site [data-reveal],
+  .public-site main section,
+  .calm-site [data-reveal],
+  .calm-site main section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Admin workspace: one restrained surface system, shared by every protected page. */
+.ooro-admin {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.ooro-admin main {
+  background: transparent;
+}
+
+.ooro-admin aside {
+  background: #0c1013;
+  border-color: var(--admin-border);
+}
+
+.ooro-admin header {
+  background: var(--admin-surface);
+  border-color: var(--admin-border);
+}
+
+.ooro-admin main > div {
+  max-width: 1440px;
+}
+
+.ooro-admin .bg-white,
+.ooro-admin .bg-neutral-50,
+.ooro-admin .bg-\[\#fafaf8\],
+.ooro-admin .bg-\[\#f2f4ec\],
+.ooro-admin .bg-\[\#f7f7f4\],
+.ooro-admin .bg-\[\#f7fadf\] {
+  background-color: var(--admin-surface) !important;
+}
+
+.ooro-admin .bg-neutral-100,
+.ooro-admin .bg-neutral-200 {
+  background-color: var(--admin-surface-raised) !important;
+}
+
+.ooro-admin .border-neutral-100,
+.ooro-admin .border-neutral-200,
+.ooro-admin .border-neutral-300,
+.ooro-admin .divide-neutral-100 > :not([hidden]) ~ :not([hidden]),
+.ooro-admin .divide-neutral-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--admin-border) !important;
+}
+
+.ooro-admin .text-neutral-900,
+.ooro-admin .text-neutral-800,
+.ooro-admin .text-neutral-700 {
+  color: #e7ece8 !important;
+}
+
+.ooro-admin .text-neutral-600,
+.ooro-admin .text-neutral-500 {
+  color: var(--admin-muted) !important;
+}
+
+.ooro-admin .text-neutral-400 {
+  color: #8e999f !important;
+}
+
+.ooro-admin .text-neutral-300 {
+  color: #c4cbc8 !important;
+}
+
+.ooro-admin .app-eyebrow {
+  color: #c5d875;
+}
+
+.ooro-admin input:not([type="checkbox"]),
+.ooro-admin textarea,
+.ooro-admin select {
+  color: var(--admin-text);
+  border-color: #46515a;
+  background-color: #11171a;
+}
+
+.ooro-admin input::placeholder,
+.ooro-admin textarea::placeholder {
+  color: #9aa4aa;
+}
+
+.ooro-admin input:focus,
+.ooro-admin textarea:focus,
+.ooro-admin select:focus {
+  border-color: var(--brand-yellow);
+  outline-color: var(--brand-yellow);
+}
+
+.ooro-admin input[type="checkbox"],
+.ooro-admin input[type="radio"] {
+  accent-color: var(--brand-yellow);
+}
+
+.ooro-admin button.bg-black,
+.ooro-admin a.bg-black {
+  background-color: var(--brand-yellow) !important;
+  color: var(--black) !important;
+}
+
+.ooro-admin button.bg-black:hover,
+.ooro-admin a.bg-black:hover {
+  background-color: #c9e600 !important;
+}
+
+.ooro-admin .bg-red-50 {
+  background-color: #321d1d !important;
+}
+
+.ooro-admin .border-red-200 {
+  border-color: #773b3b !important;
+}
+
+.ooro-admin .text-red-950,
+.ooro-admin .text-red-900,
+.ooro-admin .text-red-800 {
+  color: #ffd1ca !important;
+}
+
+.ooro-admin .text-red-700,
+.ooro-admin [role="alert"] {
+  color: #ffaaa1;
+}
+
+.ooro-admin .bg-lime-50,
+.ooro-admin .bg-lime-100,
+.ooro-admin .bg-\[\#f5facf\],
+.ooro-admin .bg-\[\#f8fbdc\] {
+  background-color: #28311a !important;
+}
+
+.ooro-admin .border-lime-200 {
+  border-color: #42551f !important;
+}
+
+.ooro-admin .text-lime-950,
+.ooro-admin .text-lime-900,
+.ooro-admin .text-\[\#3f6d1d\] {
+  color: #d6ef9e !important;
+}
+
+.ooro-admin .bg-amber-50,
+.ooro-admin .bg-amber-100 {
+  background-color: #342817 !important;
+}
+
+.ooro-admin .border-amber-200 {
+  border-color: #6d5525 !important;
+}
+
+.ooro-admin .text-amber-950,
+.ooro-admin .text-amber-900,
+.ooro-admin .text-\[\#9a6500\],
+.ooro-admin .text-\[\#a06b00\] {
+  color: #f4d487 !important;
+}
+
+.ooro-admin .hover\:bg-neutral-50:hover {
+  background-color: #20272c !important;
+}
+
+.ooro-admin .hover\:bg-neutral-100:hover,
+.ooro-admin .hover\:bg-neutral-200:hover {
+  background-color: #262e33 !important;
+}
+
+.ooro-admin :where(table) thead {
+  color: #bdc6c3;
+  background: #11171a;
+}
+
+.ooro-admin :where(table) tbody tr {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.ooro-admin :where(table) tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.ooro-admin :where(details) summary {
+  cursor: pointer;
+  color: var(--admin-text);
+}
+
+.ooro-admin :where(pre) {
+  color: #d8ded9;
+}
+
+.ooro-admin :where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--brand-yellow);
+  outline-offset: 2px;
+}
+
+.ooro-admin :where(input:not([type="checkbox"]), textarea, select) {
+  border-radius: 10px;
+  min-height: 44px;
+}
+
+.ooro-admin :where(button, a) {
+  transition-duration: 0.18s;
+}
+
+.ooro-admin :where(h1) {
+  letter-spacing: -0.04em;
+}
+
+.admin-login {
+  background: #0b0e10;
+  color: var(--admin-text);
+}
+
+.admin-login .admin-login-card {
+  border-color: var(--admin-border);
+  background: var(--admin-surface);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.26);
+}
+
+.admin-login input {
+  border-color: #46515a;
+  background: #11171a;
+  color: var(--admin-text);
+}
+
+.admin-login input:focus {
+  border-color: var(--brand-yellow);
+}
+
+.admin-login button[type="submit"] {
+  background: var(--brand-yellow);
+  color: var(--black);
+}
+
+.admin-login .text-neutral-500 {
+  color: var(--admin-muted);
+}
+
+.admin-login .text-red-700,
+.admin-login [role="alert"] {
+  color: #ffaaa1;
+}
+
+.admin-login a:hover {
+  color: var(--brand-yellow);
+}

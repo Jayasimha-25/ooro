@@ -1,0 +1,2 @@
+import { AlertCircle } from "lucide-react";
+export function AdBalancePanel() { return <div className="rounded-[12px] border border-amber-200 bg-amber-50 p-6 text-sm leading-6 text-amber-950"><div className="flex items-start gap-3"><AlertCircle size={18} className="mt-0.5 shrink-0"/><div><p className="font-medium">Online balance top-ups are retired.</p><p className="mt-2">Historical balance and transaction records remain available for audit. New campaign commercial terms and inventory are reviewed by OORO operations; no payment can be initiated here.</p></div></div></div>; }
