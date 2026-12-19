@@ -14,9 +14,7 @@ zones.screen.artwork = { url: "/studio/ooro-sample-ad.mp4", name: "OORO sample c
 const noop = () => {};
 
 function useIsDarkMode() {
-  const [isDark, setIsDark] = useState(() =>
-    typeof document !== "undefined" ? document.documentElement.classList.contains("dark") : false
-  );
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;

@@ -14,6 +14,8 @@ import "./flagship-home.css";
 
 import cabinView from "./media/passenger-display.webp";
 
+const THEME_STORAGE_KEY = "ooro-theme";
+
 const navigationLinks = [
   ["How it works", "#campaign-process"], ["Field work", "#reality"],
   ["Why OORO", "#features"], ["Coverage", "/coverage"],
@@ -624,7 +626,7 @@ function Estimator() {
       </div>
       <p>A planning estimate, not a price or reach forecast. Inventory and rates are confirmed by our team.</p>
       <a
-        href={`mailto:jay@theooro.com?subject=${encodeURIComponent("OORO campaign enquiry")}&body=${encodeURIComponent(`Hello OORO,\n\nI would like to discuss a Bengaluru campaign.\nPreferred screens: ${screens}\nCampaign length: ${days} days\nPlanning total: ${screens * days} screen-days\n\nPlease confirm coverage, available inventory and pricing.`)}`}
+        href={"mailto:jay@theooro.com?subject=" + encodeURIComponent("OORO campaign enquiry") + "&body=" + encodeURIComponent("Hello OORO,\n\nI would like to discuss a Bengaluru campaign.\nPreferred screens: " + screens + "\nCampaign length: " + days + " days\nPlanning total: " + (screens * days) + " screen-days\n\nPlease confirm coverage, available inventory and pricing.")}
         className="orbit-button orbit-button-lime"
       >
         Discuss this campaign <ArrowUpRight size={18} />
@@ -644,9 +646,7 @@ export function OoroHome({ assets = emptyVehicleAssets }: { assets?: VehicleAsse
   const [compressed, setCompressed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [journey, setJourney] = useState(0);
-  const [dark, setDark] = useState(() =>
-    typeof document !== "undefined" ? document.documentElement.classList.contains("dark") : false
-  );
+  const [dark, setDark] = useState(false);
   const nav = navigationLinks;
   const closeMenu = () => setMenu(false);
 
@@ -662,9 +662,12 @@ export function OoroHome({ assets = emptyVehicleAssets }: { assets?: VehicleAsse
   const toggleTheme = () => {
     const docRoot = document.documentElement;
     const nextDark = !docRoot.classList.contains("dark");
+    const nextMode = nextDark ? "dark" : "light";
     docRoot.classList.toggle("dark", nextDark);
+    docRoot.dataset.theme = nextMode;
+    docRoot.style.colorScheme = nextMode;
     try {
-      localStorage.setItem("theme", nextDark ? "dark" : "light");
+      localStorage.setItem(THEME_STORAGE_KEY, nextMode);
     } catch {
       /* Storage may be unavailable in restricted contexts. */
     }

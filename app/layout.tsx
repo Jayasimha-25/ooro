@@ -20,18 +20,42 @@ export const metadata: Metadata = {
 const themeAndScrollScript = `
 (function() {
   try {
-    var stored = localStorage.getItem("ooro-theme");
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var mode = (stored === "dark" || stored === "light") ? stored : (prefersDark ? "dark" : "light");
+    var storageKey = "ooro-theme";
     var root = document.documentElement;
-    if (mode === "dark") {
-      root.classList.add("dark");
-      root.dataset.theme = "dark";
-    } else {
-      root.classList.remove("dark");
-      root.dataset.theme = "light";
+    var mediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+    var getSystemMode = function() {
+      return mediaQuery && mediaQuery.matches ? "dark" : "light";
+    };
+
+    var applyTheme = function() {
+      var stored = localStorage.getItem(storageKey);
+      var mode = (stored === "dark" || stored === "light") ? stored : getSystemMode();
+      if (mode === "dark") {
+        root.classList.add("dark");
+        root.dataset.theme = "dark";
+      } else {
+        root.classList.remove("dark");
+        root.dataset.theme = "light";
+      }
+      root.style.colorScheme = mode;
+    };
+
+    applyTheme();
+
+    if (mediaQuery) {
+      var onSystemChange = function() {
+        var stored = localStorage.getItem(storageKey);
+        if (stored !== "dark" && stored !== "light") {
+          applyTheme();
+        }
+      };
+      if (mediaQuery.addEventListener) {
+        mediaQuery.addEventListener("change", onSystemChange);
+      } else if (mediaQuery.addListener) {
+        mediaQuery.addListener(onSystemChange);
+      }
     }
-    root.style.colorScheme = mode;
 
     var syncScrollBadge = function() {
       if (window.scrollY > 40) {

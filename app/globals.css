@@ -4,17 +4,20 @@
 
 :root {
   --background: #faf8f1;
-  --foreground: #141815;
+  --foreground: #121714;
   --black: #090b0a;
   --white: #ffffff;
   --brand-yellow: #dfff00;
+  --brand-yellow-hover: #d2f200;
   --auto-sun-gold: #ffe66d;
-  --auto-lime-soft: #eef4c6;
-  --auto-canopy-soft: #e4efe9;
-  --muted: #3f4741;
-  --line: #9aa28b;
+  --auto-lime-soft: #eef5c7;
+  --auto-canopy-soft: #e6f0ea;
+  --auto-ink-soft: #3b453e;
+  --muted: #3b453e;
+  --line: #7f8c73;
+  --line-strong: #4e5b47;
   --surface-dark: #080a09;
-  --surface-titanium: #171a18;
+  --surface-titanium: #151917;
   --card-bg: #ffffff;
   --accent: var(--brand-yellow);
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
@@ -34,11 +37,12 @@
 }
 
 html.dark {
-  --background: #090b0a;
-  --foreground: #eff2ef;
-  --muted: #a4adb2;
-  --line: #272c29;
-  --card-bg: #141715;
+  --background: #080a09;
+  --foreground: #f2f5f2;
+  --muted: #aeb8b2;
+  --line: #2d3530;
+  --line-strong: #47524b;
+  --card-bg: #131715;
 }
 
 * {
@@ -47,6 +51,7 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -54,6 +59,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
   transition: background-color 0.22s ease, color 0.22s ease;
 }
 
@@ -79,10 +85,24 @@ html.ooro-scrolled [data-nextjs-dialog-overlay] {
 }
 
 /* ==========================================================================
-   LIGHT MODE: Bright auto-inspired palette, visible borders, no dark buttons
+   LIGHT MODE: Graded auto-rickshaw palette + subtle background design
    Excludes .ooro-admin and .admin-login so admin workspaces stay untouched.
    ========================================================================== */
-html:not(.dark) body:not(.ooro-admin):not(.admin-login),
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) {
+  background-color: #faf8f1 !important;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(18, 23, 20, 0.03) 0px,
+      rgba(18, 23, 20, 0.03) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 82% 14%, rgba(223, 255, 0, 0.22), transparent 36%),
+    radial-gradient(circle at 14% 78%, rgba(255, 230, 109, 0.22), transparent 42%) !important;
+  color: #121714 !important;
+}
+
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) main,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) section,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) article,
@@ -91,22 +111,24 @@ html:not(.dark) body:not(.ooro-admin):not(.admin-login) .hero-ambient,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-hero,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#090909\],
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#080a09\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#090b0b\],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#0c0f0e\],
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-black,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-950,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-900 {
-  background-color: #faf8f1 !important;
-  color: #141815 !important;
+  background-color: transparent;
+  color: #121714 !important;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .hero-ambient,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-hero {
   background-image:
-    radial-gradient(circle at 80% 22%, rgba(223, 255, 0, 0.34), transparent 38%),
-    radial-gradient(circle at 14% 88%, rgba(255, 230, 109, 0.36), transparent 44%),
-    linear-gradient(180deg, #fffdf7 0%, #f5f2e6 100%) !important;
+    radial-gradient(circle at 82% 20%, rgba(223, 255, 0, 0.32), transparent 38%),
+    radial-gradient(circle at 12% 88%, rgba(255, 230, 109, 0.3), transparent 44%),
+    linear-gradient(180deg, rgba(255, 253, 247, 0.94) 0%, rgba(243, 239, 226, 0.92) 100%) !important;
 }
 
-/* Every card, box, panel, and surface in light mode */
+/* Graded cards, boxes, and panels across all public & sub-pages */
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#171a18\],
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#14191d\],
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#11171a\],
@@ -114,56 +136,55 @@ html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-800,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-white,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-50 {
   background-color: #ffffff !important;
-  color: #141815 !important;
-  border: 1px solid #8f9982 !important;
-  box-shadow: 0 4px 16px rgba(20, 24, 21, 0.05);
+  color: #121714 !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 6px 20px rgba(18, 23, 20, 0.06);
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-100,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-neutral-200 {
   background-color: #f1ede0 !important;
-  color: #141815 !important;
-  border: 1px solid #8f9982 !important;
+  color: #121714 !important;
+  border: 1px solid var(--line) !important;
 }
 
-/* Clear borders on all components in light mode */
+/* Crisp borders across every component in light mode */
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) [class*="border-"],
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .hairline,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) hr {
-  border-color: #8f9982 !important;
+  border-color: var(--line) !important;
 }
 
-/* Headings & labels in light mode */
+/* Graded typography & contrast in light mode */
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) h1 {
-  color: #141815 !important;
+  color: #101613 !important;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) h2 {
-  color: #1b221d !important;
+  color: #18221c !important;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) h3,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) h4 {
-  color: #2b3826 !important;
+  color: #253328 !important;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-eyebrow,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .app-eyebrow,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .eyebrow {
-  color: #4b5c00 !important;
+  color: #485800 !important;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-eyebrow-dot {
-  background: #6c8400 !important;
-  box-shadow: 0 0 10px rgba(108, 132, 0, 0.35) !important;
+  background: #677e00 !important;
+  box-shadow: 0 0 10px rgba(103, 126, 0, 0.35) !important;
 }
 
-/* Body & box text readability in light mode */
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) p,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) li,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) span,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) label {
-  color: #141815;
+  color: #121714;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .public-hero > p:not(.public-eyebrow),
@@ -171,55 +192,111 @@ html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-300,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-400,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-500,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-neutral-600 {
-  color: #3f4741 !important;
+  color: #3b453e !important;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .text-white {
-  color: #141815 !important;
+  color: #121714 !important;
 }
 
-/* Light buttons (no dark button backgrounds in light mode) */
+/* Primary CTAs: auto-rickshaw yellow with crisp dark ink border */
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) button.bg-black,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) a.bg-black,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-black.text-white,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#dfff00\],
-html:not(.dark) body:not(.ooro-admin):not(.admin-login) [style*="#dfff00"] {
-  background-color: #dfff00 !important;
-  color: #141815 !important;
-  border: 1px solid #6c8400 !important;
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) [style*="#dfff00"],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .orbit-button-lime {
+  background-color: var(--brand-yellow) !important;
+  color: #121714 !important;
+  border: 1.5px solid #121714 !important;
+  box-shadow: 0 4px 14px rgba(18, 23, 20, 0.14);
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) button.bg-black:hover,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) a.bg-black:hover,
-html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#dfff00\]:hover {
-  background-color: #d2f200 !important;
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#dfff00\]:hover,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .orbit-button-lime:hover {
+  background-color: var(--brand-yellow-hover) !important;
 }
 
-html:not(.dark) body:not(.ooro-admin):not(.admin-login) button:not(.bg-black):not(.bg-\[\#dfff00\]),
-html:not(.dark) body:not(.ooro-admin):not(.admin-login) a[class*="border"]:not(.bg-black):not(.bg-\[\#dfff00\]) {
+/* Secondary buttons: controlled dark-ink framing with sunlit cream fill */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) button:not(.bg-black):not(.bg-\[\#dfff00\]):not(.orbit-button-lime),
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) a[class*="border"]:not(.bg-black):not(.bg-\[\#dfff00\]):not(.orbit-button-lime) {
   background-color: #fffdf7 !important;
-  color: #141815 !important;
-  border-color: #8f9982 !important;
+  color: #121714 !important;
+  border-color: #4e5b47 !important;
 }
 
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) button.bg-black *,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) a.bg-black *,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) .bg-\[\#dfff00\] *,
-html:not(.dark) body:not(.ooro-admin):not(.admin-login) [style*="#dfff00"] * {
-  color: #141815 !important;
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) [style*="#dfff00"] *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .orbit-button-lime * {
+  color: #121714 !important;
 }
 
-/* Inputs & forms in light mode */
+/* Matched active/selected highlight states for icons, pills, and controls in Light Mode */
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-pressed="true"],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="page"],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="step"],
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .is-selected,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .is-active {
+  background-color: #121714 !important;
+  color: #dfff00 !important;
+  border-color: #dfff00 !important;
+  box-shadow: 0 0 0 2px rgba(18, 23, 20, 0.18), 0 8px 20px rgba(18, 23, 20, 0.16) !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-pressed="true"] *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="page"] *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="step"] *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .is-selected *,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) .is-active * {
+  color: #dfff00 !important;
+}
+
+/* Matched active/selected highlight states in Dark Mode */
+html.dark body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-pressed="true"],
+html.dark body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="page"],
+html.dark body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="step"],
+html.dark body:not(.ooro-admin):not(.admin-login) .is-selected,
+html.dark body:not(.ooro-admin):not(.admin-login) .is-active {
+  background-color: #dfff00 !important;
+  color: #090b0a !important;
+  border-color: #dfff00 !important;
+  box-shadow: 0 0 0 2px rgba(223, 255, 0, 0.28), 0 8px 24px rgba(223, 255, 0, 0.22) !important;
+}
+
+html.dark body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-pressed="true"] *,
+html.dark body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="page"] *,
+html.dark body:not(.ooro-admin):not(.admin-login) :is(button, a, [role="tab"])[aria-current="step"] *,
+html.dark body:not(.ooro-admin):not(.admin-login) .is-selected *,
+html.dark body:not(.ooro-admin):not(.admin-login) .is-active * {
+  color: #090b0a !important;
+}
+
+/* Inputs, selects, tables, and details in light mode */
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) input,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) textarea,
 html:not(.dark) body:not(.ooro-admin):not(.admin-login) select {
   background-color: #ffffff !important;
-  color: #141815 !important;
-  border: 1px solid #8f9982 !important;
+  color: #121714 !important;
+  border: 1px solid var(--line-strong) !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :where(table) thead {
+  background-color: #f1ede0 !important;
+  color: #121714 !important;
+}
+
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :where(table) tr,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :where(table) td,
+html:not(.dark) body:not(.ooro-admin):not(.admin-login) :where(table) th {
+  border-color: var(--line) !important;
 }
 
 /* ==========================================================================
-   DARK MODE: Preserve original dark & brand-yellow aesthetic
+   DARK MODE: Calibrated contrast & brand-yellow accents
    ========================================================================== */
 html.dark body:not(.ooro-admin):not(.admin-login) .bg-white,
 html.dark body:not(.ooro-admin):not(.admin-login) .bg-\[\#f5f6f1\],
@@ -234,17 +311,17 @@ html.dark body:not(.ooro-admin):not(.admin-login) .bg-neutral-50 {
 html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-900,
 html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-800,
 html.dark body:not(.ooro-admin):not(.admin-login) .text-black {
-  color: #eff2ef !important;
+  color: #f2f5f2 !important;
 }
 
 html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-600,
 html.dark body:not(.ooro-admin):not(.admin-login) .text-neutral-500 {
-  color: #a4adb2 !important;
+  color: #aeb8b2 !important;
 }
 
 html.dark body:not(.ooro-admin):not(.admin-login) .border-neutral-200,
 html.dark body:not(.ooro-admin):not(.admin-login) .border-neutral-300 {
-  border-color: #272c29 !important;
+  border-color: var(--line) !important;
 }
 
 .ooro-menu-enter {
@@ -261,20 +338,20 @@ html.dark body:not(.ooro-admin):not(.admin-login) .border-neutral-300 {
 }
 
 .ooro-site-header {
-  box-shadow: 0 6px 24px rgba(20, 24, 21, 0.06);
-  background-color: rgba(250, 248, 241, 0.92) !important;
-  border-color: #8f9982 !important;
-  color: #141815 !important;
+  box-shadow: 0 6px 24px rgba(18, 23, 20, 0.08);
+  background-color: rgba(250, 248, 241, 0.94) !important;
+  border-color: #121714 !important;
+  color: #121714 !important;
   -webkit-backdrop-filter: blur(24px) saturate(150%);
   backdrop-filter: blur(24px) saturate(150%);
   transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
 html.dark .ooro-site-header {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.24);
-  background-color: rgba(8, 10, 9, 0.78) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  color: #eff2ef !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  background-color: rgba(8, 10, 9, 0.84) !important;
+  border-color: var(--line) !important;
+  color: #f2f5f2 !important;
 }
 
 .public-hero {
@@ -326,7 +403,7 @@ html.dark .ooro-site-header {
 
 .public-site main article,
 .public-site main > section {
-  width: min(calc(100% - 40px), 1180px);
+  width: min(calc(100% - 32px), 1180px);
   margin-inline: auto;
 }
 
@@ -348,14 +425,14 @@ html.dark .ooro-site-header {
   top: 10%;
   width: clamp(230px, 34vw, 470px);
   aspect-ratio: 1;
-  border: 1px solid rgba(223, 255, 0, 0.13);
+  border: 1px solid rgba(223, 255, 0, 0.16);
   border-radius: 50%;
-  box-shadow: 0 0 0 28px rgba(223, 255, 0, 0.025), 0 0 0 58px rgba(223, 255, 0, 0.018), inset 0 0 70px rgba(223, 255, 0, 0.035);
+  box-shadow: 0 0 0 28px rgba(223, 255, 0, 0.03), 0 0 0 58px rgba(223, 255, 0, 0.02), inset 0 0 70px rgba(223, 255, 0, 0.04);
   pointer-events: none;
 }
 
 html:not(.dark) .public-site .public-hero::after {
-  border-color: #8f9982;
+  border-color: var(--line);
   box-shadow: 0 0 0 28px rgba(223, 255, 0, 0.14), 0 0 0 58px rgba(255, 230, 109, 0.14), inset 0 0 70px rgba(223, 255, 0, 0.16);
 }
 
@@ -380,7 +457,7 @@ html:not(.dark) .public-site .public-hero::after {
 }
 
 .public-site main article > section:focus-within {
-  border-color: rgba(130, 157, 0, 0.35);
+  border-color: rgba(130, 157, 0, 0.45);
 }
 
 .public-site :where(h2, h3) {
@@ -462,7 +539,7 @@ input {
 }
 
 .container-ooro {
-  width: min(100% - 40px, 1280px);
+  width: min(100% - 32px, 1280px);
   margin-inline: auto;
 }
 
@@ -479,29 +556,29 @@ input {
 }
 
 .hero-ambient {
-  background: radial-gradient(circle at 78% 35%, rgba(223, 255, 0, 0.11), transparent 28%), #090909;
+  background: radial-gradient(circle at 78% 35%, rgba(223, 255, 0, 0.13), transparent 28%), #090909;
 }
 
 .glass {
-  background: rgba(10, 10, 10, 0.58);
+  background: rgba(10, 10, 10, 0.62);
   backdrop-filter: blur(18px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
 }
 
 html:not(.dark) .glass {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #8f9982;
-  box-shadow: 0 10px 28px rgba(20, 24, 21, 0.07);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 28px rgba(18, 23, 20, 0.07);
 }
 
 .site-grid {
-  background-image: linear-gradient(to right, rgba(143, 153, 130, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(143, 153, 130, 0.16) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(127, 140, 115, 0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(127, 140, 115, 0.18) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
 html.dark .site-grid {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
 }
 
 .display {
@@ -530,7 +607,7 @@ html.dark .site-grid {
 }
 
 html:not(.dark) .app-eyebrow {
-  color: #4b5c00;
+  color: #485800;
 }
 
 .hairline {
@@ -661,7 +738,7 @@ summary::-webkit-details-marker {
 
   .public-site main article,
   .public-site main > section {
-    width: min(calc(100% - 36px), 1180px);
+    width: min(calc(100% - 32px), 1180px);
   }
 }
 
@@ -714,7 +791,7 @@ summary::-webkit-details-marker {
   }
 }
 
-/* Admin workspace: one restrained surface system, shared by every protected page. */
+/* Admin workspace: preserved dark operational surface */
 .ooro-admin {
   background: var(--admin-bg);
   color: var(--admin-text);

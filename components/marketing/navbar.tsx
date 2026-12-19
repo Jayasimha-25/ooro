@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Brand } from "../brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [["Bengaluru advertising", "/digital-advertising-bengaluru"], ["How it works", "/how-it-works"], ["For brands", "/for-brands"], ["Guides", "/guides"], ["Coverage", "/coverage"]] as const;
 
@@ -64,11 +65,15 @@ export function Navbar({ homepage = false }: { homepage?: boolean }) {
           {label}
         </Link>)}
       </nav>
-      <div className="hidden items-center gap-3 lg:flex">
+      <div className="hidden items-center gap-2.5 lg:flex">
         <Link href="/login" className="px-4 py-2.5 text-[13px] font-medium text-neutral-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-[#dfff00]">Log in</Link>
         <Link href="/advertise" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#dfff00] px-5 py-2.5 text-[13px] font-semibold text-black transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfff00]">Plan a campaign <ArrowUpRight size={15} /></Link>
+        <ThemeToggle />
       </div>
-      <button ref={menuRef} type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="ooro-mobile-nav" className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfff00] lg:hidden" onClick={() => open ? closeMenu(true) : setOpen(true)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
+      <div className="flex items-center gap-2 lg:hidden">
+        <ThemeToggle />
+        <button ref={menuRef} type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="ooro-mobile-nav" className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfff00]" onClick={() => open ? closeMenu(true) : setOpen(true)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
+      </div>
     </div>
     {open && <nav ref={navRef} id="ooro-mobile-nav" aria-label="Mobile navigation" style={homepage ? { maxHeight: "calc(100dvh - 64px)", overflowY: "auto" } : undefined} className="ooro-menu-enter border-t border-white/10 bg-[#0c0f0e] px-5 py-4 text-white shadow-2xl lg:hidden">
       {links.map(([label, href]) => <Link key={href} href={href} onClick={() => closeMenu(!homepage)} className="block min-h-12 border-b border-white/10 px-1 py-3 text-base font-medium hover:text-[#dfff00] focus-visible:outline-2 focus-visible:outline-[#dfff00]">{label}</Link>)}
